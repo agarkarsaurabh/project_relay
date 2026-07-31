@@ -1,0 +1,65 @@
+appId: com.projectrelay.desktop
+productName: Project Relay
+copyright: Copyright © 2026 Project Relay
+
+# ─── Directories ───────────────────────────────────────────────────
+directories:
+  buildResources: resources
+  output: release
+
+# ─── Files to include ──────────────────────────────────────────────
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - "!node_modules/**/*"
+  - "!src/**/*"
+  - "!tests/**/*"
+  - "!.vscode/**/*"
+  - "!.git/**/*"
+  - "!release/**/*"
+  - "!docs/**/*"
+  - "!prompts/**/*"
+
+# ─── Extra resources (installed alongside the app) ────────────────
+extraResources:
+  - from: prompts
+    to: prompts
+    filter:
+      - "**/*.md"
+
+# ─── Windows configuration ─────────────────────────────────────────
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: resources/icon.ico
+  artifactName: "ProjectRelay-${version}-Setup.${ext}"
+  signtoolOptions:
+    publisherName: Project Relay
+
+# ─── NSIS installer ────────────────────────────────────────────────
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Project Relay
+  uninstallDisplayName: Project Relay
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  installerHeaderIcon: resources/icon.ico
+  deleteAppDataOnUninstall: false
+  runAfterFinish: false
+
+# ─── Portable ──────────────────────────────────────────────────────
+portable:
+  artifactName: "ProjectRelay-${version}-Portable.${ext}"
+
+# ─── Publish (disabled) ───────────────────────────────────────────
+publish: null
