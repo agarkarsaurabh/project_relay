@@ -176,9 +176,9 @@ export function OnboardingApp(): React.JSX.Element {
                 }
                 const result = (await relay.provider.testConnection(selectedProvider?.name)) as {
                   success: boolean;
-                  data?: { connected: boolean; error?: string };
+                  data?: { success: boolean; error?: string };
                 };
-                if (result.success && result.data?.connected) {
+                if (result.success && result.data?.success) {
                   setTestResult('✓ Connected successfully');
                 } else {
                   setTestResult(`✗ ${result.data?.error ?? 'Connection failed'}`);

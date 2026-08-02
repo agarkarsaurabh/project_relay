@@ -148,13 +148,11 @@ async function bootstrap(): Promise<void> {
     const capabilityRegistry = await container.resolve<CapabilityRegistry>('capability-registry');
     const modelRegistry = await container.resolve<ModelRegistry>('model-registry');
     const diag = new ProviderDiagnostics(providerRegistry, capabilityRegistry, modelRegistry);
-    await diag.initialize();
     return diag;
   });
 
   container.register('provider-metrics', async () => {
     const metrics = new ProviderMetricsService();
-    await metrics.initialize();
     return metrics;
   });
 
@@ -175,7 +173,6 @@ async function bootstrap(): Promise<void> {
     const transcriptionManager =
       await container.resolve<TranscriptionManager>('transcription-manager');
     const manager = new OverlayManager(logger, eventBus, transcriptionManager);
-    manager.initialize();
     return manager;
   });
 
@@ -293,7 +290,9 @@ async function createWindows(container: ServiceContainer): Promise<void> {
     mainWindow.loadURL('http://localhost:5173');
     mainWindow.webContents.openDevTools({ mode: 'detach' });
   } else {
-    mainWindow.loadFile(path.join(__dirname, '../index.html'));
+    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+    // TEMPORARY production debugging — remove after verified
+    mainWindow.webContents.openDevTools({ mode: 'detach' });
   }
 
   // Create overlay window
@@ -303,9 +302,11 @@ async function createWindows(container: ServiceContainer): Promise<void> {
     if (isDev) {
       overlayWindow.loadURL('http://localhost:5173/#/overlay');
     } else {
-      overlayWindow.loadFile(path.join(__dirname, '../index.html'), {
+      overlayWindow.loadFile(path.join(__dirname, '../dist/index.html'), {
         hash: '/overlay',
       });
+      // TEMPORARY production debugging — remove after verified
+      overlayWindow.webContents.openDevTools({ mode: 'detach' });
     }
   }
 }

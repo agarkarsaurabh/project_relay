@@ -141,6 +141,28 @@ describe('OverlayManager', () => {
     expect(manager.getState()).toBe('listening');
   });
 
+  it('startSession transitions FSM to error and emits display-error when transcription fails', async () => {
+    // Simulate whisper startup failure (e.g. ModuleNotFoundError)
+    const failingTranscription = createMockTranscriptionManager();
+    (failingTranscription.startSession as ReturnType<typeof vi.fn>).mockRejectedValue(
+      new Error('Whisper sidecar failed to start'),
+    );
+    manager = new OverlayManager(
+      createMockLogger() as never,
+      eventBus as never,
+      failingTranscription as never,
+    );
+
+    await expect(manager.startSession()).rejects.toThrow('Whisper sidecar failed to start');
+
+    // Overlay must not linger in "listening" — it reports the error
+    expect(manager.getState()).toBe('error');
+    expect(eventBus.emit).toHaveBeenCalledWith(
+      'overlay:display-error',
+      expect.objectContaining({ error: 'Whisper sidecar failed to start' }),
+    );
+  });
+
   it('audio:recording-started transitions to listening via EventBus', async () => {
     // Instead of relying on mock _trigger, test the EventBus wiring directly
     const handlerCalls: unknown[] = [];

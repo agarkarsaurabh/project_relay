@@ -147,10 +147,10 @@ function ProviderSettings({
     try {
       const response = (await relay.provider.testConnection()) as {
         success: boolean;
-        data?: { connected: boolean; model?: string; error?: string };
+        data?: { success: boolean; error?: string };
       };
-      if (response.success && response.data?.connected) {
-        setTestResult(`✓ Connected${response.data.model ? ` (${response.data.model})` : ''}`);
+      if (response.success && response.data?.success) {
+        setTestResult('✓ Connected');
       } else {
         setTestResult(`✗ Failed: ${response.data?.error ?? 'Unknown error'}`);
       }

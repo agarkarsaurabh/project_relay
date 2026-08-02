@@ -81,6 +81,14 @@ export class WindowService extends BaseService {
         this.mainWindow = null;
       });
 
+      // TEMPORARY diagnostics — remove once production loading is verified
+      this.mainWindow.webContents.on('did-fail-load', (_event, code, description, url) => {
+        this.logger.error('BrowserWindow', `did-fail-load: ${code} ${description} ${url}`);
+      });
+      this.mainWindow.webContents.on('render-process-gone', (_event, details) => {
+        this.logger.error('BrowserWindow', `render-process-gone: ${JSON.stringify(details)}`);
+      });
+
       this.logger.info(SOURCE, 'Main window created');
       return this.mainWindow;
     } catch (error) {
@@ -130,6 +138,14 @@ export class WindowService extends BaseService {
 
       this.overlayWindow.on('closed', () => {
         this.overlayWindow = null;
+      });
+
+      // TEMPORARY diagnostics — remove once production loading is verified
+      this.overlayWindow.webContents.on('did-fail-load', (_event, code, description, url) => {
+        this.logger.error('BrowserWindow', `did-fail-load: ${code} ${description} ${url}`);
+      });
+      this.overlayWindow.webContents.on('render-process-gone', (_event, details) => {
+        this.logger.error('BrowserWindow', `render-process-gone: ${JSON.stringify(details)}`);
       });
 
       this.logger.info(SOURCE, 'Overlay window created');

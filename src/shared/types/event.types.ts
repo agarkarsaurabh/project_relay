@@ -5,12 +5,8 @@
  * This provides type safety for pub/sub communication.
  */
 
-import type {
-  SessionState,
-  TranscriptSegment,
-  DetectedQuestion,
-  ResponseChunk,
-} from './session.types';
+import type { OverlayState } from './overlay.types';
+import type { TranscriptSegment, DetectedQuestion, ResponseChunk } from './session.types';
 import type { ProviderHealth, ProviderName, TokenUsage } from './provider.types';
 import type { AppConfig } from './config.types';
 
@@ -19,7 +15,7 @@ export interface EventMap {
   // Session events
   'session:started': { sessionId: string };
   'session:stopped': { sessionId: string };
-  'session:state-changed': { sessionId: string; state: SessionState };
+  'session:state-changed': { sessionId?: string; state: OverlayState };
 
   // Transcript events
   'transcript:updated': { sessionId: string; segment: TranscriptSegment };

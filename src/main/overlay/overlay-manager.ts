@@ -133,7 +133,15 @@ export class OverlayManager extends BaseService {
    */
   async startSession(): Promise<void> {
     this.show();
-    await this.transcriptionManager.startSession();
+
+    try {
+      await this.transcriptionManager.startSession();
+    } catch (error) {
+      // Surface the failure to the overlay FSM + renderer so the overlay
+      // shows an error instead of lingering in "listening".
+      this.setError((error as Error).message);
+      throw error;
+    }
   }
 
   /**

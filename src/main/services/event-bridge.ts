@@ -63,18 +63,16 @@ const BRIDGE_MAPPINGS: BridgeMapping[] = [
     transform: (p) => ({ error: (p as { error: string }).error }),
   },
 
-  // Session state → all windows
+  // Overlay FSM state → all windows
+  // The overlay state machine is the display-lifecycle source of truth;
+  // its transitions (including show/hide) drive the renderer's session state.
   {
-    event: 'audio:session-state-changed',
+    event: 'overlay:state-changed',
     channel: 'session:state-changed',
     transform: (p) => ({
-      state: (p as { sessionId: string; state: string }).state,
-      sessionId: (p as { sessionId: string }).sessionId,
+      state: (p as { to: string }).to,
     }),
   },
-
-  // Overlay state → overlay
-  { event: 'overlay:state-changed', channel: 'overlay:state-changed' },
 
   // Config changes → main
   { event: 'config:changed', channel: 'config:changed' },

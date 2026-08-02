@@ -6,7 +6,7 @@
  */
 
 import type { AppConfig } from './config.types';
-import type { SessionState } from './session.types';
+import type { OverlayState } from './overlay.types';
 
 /** IPC channel names — must match preload.ts validChannels */
 export type IpcChannel =
@@ -89,7 +89,7 @@ export interface IpcInvokeMap {
     result: void;
   };
   'session:get-status': {
-    result: { state: SessionState; sessionId: string | null };
+    result: { state: OverlayState; sessionId: string | null };
   };
   'overlay:toggle': {
     result: void;
@@ -139,7 +139,7 @@ export interface IpcEventMap {
   'response:chunk': { sessionId: string; chunk: unknown };
   'response:complete': { sessionId: string };
   'response:error': { sessionId: string; error: string };
-  'session:state-changed': { sessionId: string; state: SessionState };
+  'session:state-changed': { sessionId?: string; state: OverlayState };
   'provider:state-changed': { provider: string; state: string };
   'config:changed': { config: AppConfig };
 }
